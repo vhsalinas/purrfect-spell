@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purrfect Spell — Lo-Fi Cat Café Spelling Bee</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF3E8',
+            latte: '#EEDCC6',
+            latteDark: '#DEC6A9',
+            sage: '#9AB09A',
+            sageDark: '#7C947C',
+            terracotta: '#D98A6C',
+            terracottaDark: '#C27153',
+            espresso: '#4A3728',
+            espressoSoft: '#6E5542',
+          },
+          fontFamily: {
+            display: ['Quicksand', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FAF3E8;
+      --latte: #EEDCC6;
+      --sage: #9AB09A;
+      --terracotta: #D98A6C;
+      --espresso: #4A3728;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--cream);
+      color: var(--espresso);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(217, 138, 108, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(154, 176, 154, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(238, 220, 198, 0.35) 0%, transparent 65%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .glass-card {
+      background: rgba(255, 252, 247, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(238, 220, 198, 0.9);
+      box-shadow: 0 12px 32px -12px rgba(74, 55, 40, 0.12), 0 4px 10px -4px rgba(74, 55, 40, 0.06);
+    }
+
+    /* Cozy Cat Animations */
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes catBounceHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-10px) scale(1.04); }
+      50% { transform: translateY(-3px) scale(0.98); }
+      75% { transform: translateY(-8px) scale(1.02); }
+    }
+    @keyframes catTiltCurious {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-4deg); }
+      70% { transform: rotate(3deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 138, 108, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(217, 138, 108, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 138, 108, 0); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.2); }
+    }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(4px); }
+      50% { opacity: 0.65; }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    .cat-idle { animation: catFloat 4s ease-in-out infinite; }
+    .cat-happy { animation: catBounceHappy 0.85s ease-in-out 2; }
+    .cat-curious { animation: catTiltCurious 0.7s ease-in-out 1; }
+    .mic-listening { animation: pulseRing 1.5s infinite; }
+
+    .steam-1 { animation: steamRise 2.6s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 2.6s ease-in-out 1.1s infinite; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+
+    .heart-pop {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpFade 1.2s ease-out forwards;
+    }
+
+    /* Smooth button press */
+    .btn-cozy {
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-cozy:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn-cozy:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .btn-cozy:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF3E8; }
+    ::-webkit-scrollbar-thumb { background: #DEC6A9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8AD8C; }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/25 selection:text-espresso">
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Main App Wrapper -->
+  <div class="max-w-3xl mx-auto px-4 py-5 sm:py-8">
+
+    <!-- Top Café Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-terracotta/90 text-white flex items-center justify-center shadow-sm">
+          <!-- Small cat paw/mug icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 9h11a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1" />
+            <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
+            <path d="M7 5c0-1 .5-1.5 1-2" />
+            <path d="M11 5c0-1 .5-1.5 1-2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-espresso leading-none">
+            Purrfect Spell
+          </h1>
+          <p class="text-xs sm:text-sm text-espressoSoft font-semibold mt-0.5">
+            Lo-Fi Cat Café Spelling Bee
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Ambient Rain Audio Toggle -->
+        <button id="ambient-toggle" type="button"
+          class="btn-cozy inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-latte/75 hover:bg-latte text-espresso text-xs sm:text-sm font-bold border border-latteDark/50"
+          title="Toggle soft lo-fi rain ambience">
+          <span id="ambient-icon" class="text-base leading-none">🌧️</span>
+          <span id="ambient-label">Rain: Off</span>
+        </button>
+
+        <!-- Manage Word List Button -->
+        <button id="open-list-modal" type="button"
+          class="btn-cozy inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-sage/85 hover:bg-sage text-white text-xs sm:text-sm font-bold shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Word Lists</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode & Deck Selector Bar -->
+    <section class="glass-card rounded-3xl p-3 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Deck Pills -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button data-deck="builtin" class="deck-btn btn-cozy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-cream">
+          Grades 4–5 (<span id="count-builtin">40</span>)
+        </button>
+        <button data-deck="custom" class="deck-btn btn-cozy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-latte/70 text-espresso hover:bg-latte">
+          Custom (<span id="count-custom">0</span>)
+        </button>
+        <button data-deck="review" class="deck-btn btn-cozy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-latte/70 text-espresso hover:bg-latte">
+          Review Pile (<span id="count-review">0</span>)
+        </button>
+      </div>
+
+      <!-- Practice vs Bee Simulation Toggle -->
+      <div class="flex items-center gap-1 bg-latte/60 p-1 rounded-2xl self-start sm:self-auto">
+        <button id="mode-practice" type="button"
+          class="btn-cozy px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-espresso shadow-sm">
+          Practice
+        </button>
+        <button id="mode-sim" type="button"
+          class="btn-cozy px-3 py-1.5 rounded-xl text-xs font-bold text-espressoSoft hover:text-espresso">
+          Bee Sim (10)
+        </button>
+      </div>
+    </section>
+
+    <!-- Stats & Progress Bar -->
+    <section class="mb-5 px-1">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-espressoSoft mb-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 bg-white/75 px-3 py-1 rounded-full border border-latte">
+            <span>🔥</span> Streak: <strong id="streak-count" class="text-terracottaDark">0</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white/75 px-3 py-1 rounded-full border border-latte">
+            <span>⭐</span> Best: <strong id="best-streak" class="text-espresso">0</strong>
+          </span>
+        </div>
+        <span id="progress-label" class="bg-white/75 px-3 py-1 rounded-full border border-latte">
+          Word 1 of 40
+        </span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-latte/80 overflow-hidden shadow-inner">
+        <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-sage to-terracotta transition-all duration-500 ease-out" style="width: 2.5%;"></div>
+      </div>
+    </section>
+
+    <!-- Main Spelling Café Card -->
+    <main id="game-card" class="glass-card rounded-[2rem] p-5 sm:p-8 relative overflow-hidden">
+
+      <!-- Cozy Cat Mascot + Speech Bubble -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="relative mb-2">
+          <!-- Floating reaction hearts container -->
+          <div id="cat-hearts" class="absolute inset-0 pointer-events-none"></div>
+
+          <!-- Minimal Cute SVG Lo-Fi Café Cat -->
+          <svg id="cat-mascot" class="w-28 h-28 sm:w-32 sm:h-32 cat-idle drop-shadow-sm" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cozy café cat mascot">
+            <!-- Cushion -->
+            <ellipse cx="80" cy="130" rx="58" ry="14" fill="#EEDCC6" />
+            <ellipse cx="80" cy="128" rx="52" ry="10" fill="#DEC6A9" opacity="0.55" />
+
+            <!-- Tail -->
+            <path d="M118 112 C136 108, 142 90, 130 82" stroke="#D98A6C" stroke-width="9" stroke-linecap="round" fill="none" />
+
+            <!-- Body -->
+            <ellipse cx="80" cy="106" rx="40" ry="26" fill="#FAF3E8" stroke="#4A3728" stroke-width="3" />
+            <!-- Warm ginger patch on body -->
+            <path d="M48 96 Q62 84 74 96 Q60 108 48 104 Z" fill="#D98A6C" opacity="0.7" />
+
+            <!-- Ears -->
+            <path d="M49 54 L44 26 L68 42 Z" fill="#FAF3E8" stroke="#4A3728" stroke-width="3" stroke-linejoin="round" />
+            <path d="M51 47 L49 33 L62 42 Z" fill="#EEDCC6" />
+            <path d="M111 54 L116 26 L92 42 Z" fill="#D98A6C" stroke="#4A3728" stroke-width="3" stroke-linejoin="round" />
+            <path d="M109 47 L111 33 L98 42 Z" fill="#EEDCC6" />
+
+            <!-- Head -->
+            <ellipse cx="80" cy="64" rx="36" ry="29" fill="#FAF3E8" stroke="#4A3728" stroke-width="3" />
+            <!-- Forehead patch -->
+            <path d="M88 37 Q108 40 112 58 Q96 54 88 37 Z" fill="#D98A6C" opacity="0.75" />
+
+            <!-- Face Expressions (toggled via JS) -->
+            <!-- Idle / Normal Eyes -->
+            <g id="cat-face-idle">
+              <circle cx="66" cy="62" r="3.8" fill="#4A3728" />
+              <circle cx="94" cy="62" r="3.8" fill="#4A3728" />
+              <circle cx="67.2" cy="60.8" r="1.2" fill="#FFFFFF" />
+              <circle cx="95.2" cy="60.8" r="1.2" fill="#FFFFFF" />
+              <path d="M74 71 Q80 76 86 71" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Happy Eyes -->
+            <g id="cat-face-happy" class="hidden">
+              <path d="M60 63 Q66 56 72 63" stroke="#4A3728" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M88 63 Q94 56 100 63" stroke="#4A3728" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M72 70 Q80 79 88 70" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Curious / Encouraging Eyes -->
+            <g id="cat-face-curious" class="hidden">
+              <circle cx="66" cy="62" r="4.2" fill="#4A3728" />
+              <circle cx="94" cy="60" r="3.2" fill="#4A3728" />
+              <circle cx="67.5" cy="60.5" r="1.3" fill="#FFFFFF" />
+              <path d="M75 73 Q80 70 85 73" stroke="#4A3728" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Listening Eyes -->
+            <g id="cat-face-listen" class="hidden">
+              <circle cx="66" cy="62" r="4.5" fill="#4A3728" />
+              <circle cx="94" cy="62" r="4.5" fill="#4A3728" />
+              <circle cx="67.5" cy="60.5" r="1.5" fill="#FFFFFF" />
+              <circle cx="95.5" cy="60.5" r="1.5" fill="#FFFFFF" />
+              <ellipse cx="80" cy="72" rx="4" ry="3" fill="#D98A6C" opacity="0.8" />
+            </g>
+
+            <!-- Nose & Blush -->
+            <ellipse cx="80" cy="67" rx="3.2" ry="2.2" fill="#D98A6C" />
+            <ellipse cx="56" cy="69" rx="5.5" ry="3" fill="#D98A6C" opacity="0.28" />
+            <ellipse cx="104" cy="69" rx="5.5" ry="3" fill="#D98A6C" opacity="0.28" />
+
+            <!-- Cozy Mug in Paws -->
+            <g transform="translate(65, 92)">
+              <!-- Steam -->
+              <path class="steam-1" d="M10 -4 C8 -8, 12 -11, 10 -15" stroke="#9AB09A" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path class="steam-2" d="M20 -4 C18 -8, 22 -11, 20 -15" stroke="#9AB09A" stroke-width="2" stroke-linecap="round" fill="none" />
+              <!-- Mug handle -->
+              <path d="M28 6 C35 6, 35 16, 28 16" stroke="#4A3728" stroke-width="2.5" fill="none" />
+              <!-- Mug body -->
+              <rect x="2" y="2" width="26" height="20" rx="5" fill="#9AB09A" stroke="#4A3728" stroke-width="2.5" />
+              <!-- Little heart on mug -->
+              <path d="M15 15 C15 15 10 12 10 9.5 C10 8 11.3 7 12.6 7 C13.6 7 14.5 7.6 15 8.4 C15.5 7.6 16.4 7 17.4 7 C18.7 7 20 8 20 9.5 C20 12 15 15 15 15 Z" fill="#FAF3E8" />
+            </g>
+
+            <!-- Little Paws holding mug -->
+            <ellipse cx="64" cy="106" rx="7" ry="5.5" fill="#FAF3E8" stroke="#4A3728" stroke-width="2.5" />
+            <ellipse cx="96" cy="106" rx="7" ry="5.5" fill="#FAF3E8" stroke="#4A3728" stroke-width="2.5" />
+          </svg>
+        </div>
+
+        <p id="cat-status" class="text-sm sm:text-base font-bold text-espressoSoft bg-latte/50 px-4 py-1.5 rounded-full border border-latte">
+          Tap <span class="text-espresso">Hear Word</span> to get started! ☕
+        </p>
+      </div>
+
+      <!-- Audio Prompt Buttons (Text-to-Speech) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+        <button id="btn-hear-word" type="button"
+          class="btn-cozy flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-terracotta text-white font-bold shadow-sm hover:bg-terracottaDark">
+          <span class="text-lg leading-none">🔊</span>
+          <span class="text-xs sm:text-sm">Hear Word</span>
+        </button>
+        <button id="btn-hear-slow" type="button"
+          class="btn-cozy flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-latte hover:bg-latteDark/70 text-espresso font-bold border border-latteDark/40">
+          <span class="text-lg leading-none">🐢</span>
+          <span class="text-xs sm:text-sm">Hear Slowly</span>
+        </button>
+        <button id="btn-hear-def" type="button"
+          class="btn-cozy flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-latte hover:bg-latteDark/70 text-espresso font-bold border border-latteDark/40">
+          <span class="text-lg leading-none">📖</span>
+          <span class="text-xs sm:text-sm">Definition</span>
+        </button>
+        <button id="btn-hear-sentence" type="button"
+          class="btn-cozy flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-latte hover:bg-latteDark/70 text-espresso font-bold border border-latteDark/40">
+          <span class="text-lg leading-none">💬</span>
+          <span class="text-xs sm:text-sm">Sentence</span>
+        </button>
+      </div>
+
+      <!-- Subtle Text Hint Drawer (toggled when Definition/Sentence clicked) -->
+      <div id="clue-box" class="hidden mb-6 p-4 rounded-2xl bg-cream border border-latteDark/50 text-center text-sm text-espressoSoft transition-all">
+        <p id="clue-label" class="text-xs uppercase tracking-wider font-extrabold text-sageDark mb-1"></p>
+        <p id="clue-text" class="font-semibold text-espresso"></p>
+      </div>
+
+      <!-- Input Section: Voice + Typing -->
+      <div id="input-area" class="space-y-4">
+        <!-- Prominent Microphone Button -->
+        <div class="flex flex-col items-center">
+          <button id="btn-mic" type="button"
+            class="btn-cozy inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-full bg-sage hover:bg-sageDark text-white font-display font-bold text-base sm:text-lg shadow-md">
+            <svg id="mic-svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+            <span id="mic-label">Speak Your Spelling</span>
+          </button>
+          <p id="mic-helper" class="text-[11px] sm:text-xs text-espressoSoft mt-2 text-center">
+            Tip: Say letters clearly, like <strong>"C - A - T"</strong> or <strong>"double L"</strong>. You can edit below before submitting!
+          </p>
+        </div>
+
+        <!-- Typing Fallback / Editable Voice Output -->
+        <form id="spell-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+            placeholder="Or type your spelling here..."
+            class="flex-1 px-5 py-3.5 rounded-2xl bg-white border-2 border-latte focus:border-terracotta focus:outline-none text-center sm:text-left font-display text-lg font-bold tracking-widest text-espresso placeholder:font-body placeholder:tracking-normal placeholder:font-normal placeholder:text-espressoSoft/60 transition-colors" />
+          <button id="btn-submit" type="submit"
+            class="btn-cozy px-7 py-3.5 rounded-2xl bg-espresso hover:bg-espresso/90 text-cream font-display font-bold text-base shadow-sm">
+            Check ✨
+          </button>
+        </form>
+
+        <!-- Secondary skip link -->
+        <div class="flex justify-center pt-1">
+          <button id="btn-skip" type="button" class="text-xs font-bold text-espressoSoft/80 hover:text-espresso underline underline-offset-4">
+            Skip this word →
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback Area (Hidden until submitted in Practice Mode) -->
+      <div id="feedback-area" class="hidden mt-6 p-5 rounded-3xl border text-center transition-all">
+        <h2 id="feedback-title" class="font-display text-xl sm:text-2xl font-bold mb-1"></h2>
+        <p id="feedback-subtitle" class="text-sm text-espressoSoft mb-4"></p>
+
+        <!-- Side-by-side Diff Comparison -->
+        <div id="diff-container" class="hidden flex-col sm:flex-row items-center justify-center gap-4 mb-5">
+          <div class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white/80 border border-latte">
+            <div class="text-[11px] uppercase tracking-wider font-extrabold text-espressoSoft mb-1">Your Spelling</div>
+            <div id="diff-attempt" class="font-display text-lg font-bold tracking-wider flex flex-wrap justify-center gap-0.5"></div>
+          </div>
+          <div class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white/80 border border-sage">
+            <div class="text-[11px] uppercase tracking-wider font-extrabold text-sageDark mb-1">Correct Spelling</div>
+            <div id="diff-correct" class="font-display text-lg font-bold tracking-wider text-sageDark"></div>
+          </div>
+        </div>
+
+        <!-- Feedback Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btn-try-again" type="button"
+            class="hidden btn-cozy px-5 py-2.5 rounded-2xl bg-latte hover:bg-latteDark/70 text-espresso font-bold text-sm">
+            Try Again
+          </button>
+          <button id="btn-add-review" type="button"
+            class="hidden btn-cozy px-5 py-2.5 rounded-2xl bg-terracotta/90 hover:bg-terracotta text-white font-bold text-sm">
+            + Add to Review Pile
+          </button>
+          <button id="btn-next-word" type="button"
+            class="btn-cozy px-6 py-2.5 rounded-2xl bg-sage hover:bg-sageDark text-white font-bold text-sm shadow-sm">
+            Next Word →
+          </button>
+        </div>
+      </div>
+
+      <!-- Bee Simulation Report Card (Hidden until 10-word round completes) -->
+      <div id="report-card" class="hidden mt-4 text-center py-4">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-sage/20 text-3xl mb-3">🏆</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-espresso mb-1">Bee Round Complete!</h2>
+        <p id="report-score-text" class="text-base font-bold text-terracottaDark mb-5">You spelled 8 out of 10 correctly!</p>
+
+        <div id="report-list" class="max-h-64 overflow-y-auto text-left space-y-2 mb-6 pr-1"></div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-review-missed" type="button"
+            class="hidden btn-cozy px-5 py-3 rounded-2xl bg-terracotta text-white font-bold text-sm shadow-sm">
+            Save Missed to Review Pile
+          </button>
+          <button id="btn-new-sim" type="button"
+            class="btn-cozy px-6 py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-bold text-sm shadow-sm">
+            Play Another Round
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Cozy Footer -->
+    <footer class="text-center text-xs text-espressoSoft/75 mt-6 pb-4">
+      Best with Chrome or Edge for voice spelling &bull; Everything saves right in your browser ☕🐾
+    </footer>
+  </div>
+
+  <!-- Manage Word List Modal -->
+  <div id="list-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/40 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-espresso">Manage Custom Word List</h2>
+          <p class="text-xs text-espressoSoft">Paste words one per line, or separated by commas.</p>
+        </div>
+        <button id="close-list-modal" type="button" class="w-9 h-9 rounded-full bg-latte/70 hover:bg-latte flex items-center justify-center text-espresso font-bold">
+          ✕
+        </button>
+      </div>
+
+      <textarea id="custom-words-input" rows="8"
+        placeholder="example:&#10;butterfly&#10;chocolate&#10;adventure, calendar, library"
+        class="w-full p-4 rounded-2xl bg-white border-2 border-latte focus:border-sage focus:outline-none text-sm font-semibold text-espresso mb-4 resize-y"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-clear-custom" type="button"
+          class="btn-cozy px-4 py-2.5 rounded-2xl bg-latte/70 hover:bg-latte text-espressoSoft font-bold text-xs sm:text-sm">
+          Clear Custom List
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-save-custom" type="button"
+            class="btn-cozy px-5 py-2.5 rounded-2xl bg-sage hover:bg-sageDark text-white font-bold text-xs sm:text-sm shadow-sm">
+            Save & Use List
+          </button>
+        </div>
+      </div>
+
+      <p id="modal-toast" class="hidden mt-3 text-center text-xs font-bold text-sageDark"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       1. PRE-POPULATED GRADES 4–5 SPELLING BEE WORD LIST (40)
+       ===================================================== */
+    const BUILTIN_WORDS = [
+      { word: "acquaintance", def: "A person you know a little bit, though not a close friend.", sentence: "Mia waved to an acquaintance from her summer soccer camp." },
+      { word: "necessary", def: "Needed or required to get something done.", sentence: "A warm coat is necessary when it snows in winter." },
+      { word: "rhythm", def: "A steady, repeated pattern of beats or sounds.", sentence: "We clapped along to the catchy rhythm of the drums." },
+      { word: "chameleon", def: "A lizard that can change its skin color to blend in.", sentence: "The chameleon turned bright green on the jungle leaf." },
+      { word: "archipelago", def: "A group or chain of many islands close together.", sentence: "Hawaii is a famous archipelago in the Pacific Ocean." },
+      { word: "mischievous", def: "Playfully causing small trouble or being cheeky.", sentence: "The mischievous kitten hid my favorite fuzzy sock." },
+      { word: "broccoli", def: "A green vegetable that looks like a tiny tree.", sentence: "Dad steamed some fresh broccoli for dinner tonight." },
+      { word: "bureau", def: "A chest of drawers for clothes, or a government office.", sentence: "Please fold your sweaters and put them in the bureau." },
+      { word: "souvenir", def: "Something you keep to remember a special trip or event.", sentence: "She bought a painted seashell as a souvenir from the beach." },
+      { word: "vacuum", def: "A space with no air, or a machine that cleans carpets.", sentence: "It was my turn to run the vacuum in the living room." },
+      { word: "conscientious", def: "Careful and eager to do your work well and honestly.", sentence: "The conscientious student double-checked every math problem." },
+      { word: "silhouette", def: "The dark outline or shadow shape of someone or something.", sentence: "Against the sunset, the cat formed a cute silhouette." },
+      { word: "lieutenant", def: "An officer rank in the military, police, or fire department.", sentence: "The lieutenant led the team through the safety drill." },
+      { word: "kaleidoscope", def: "A tube with mirrors and beads that makes colorful patterns.", sentence: "Every twist of the kaleidoscope revealed a brand-new star." },
+      { word: "peninsula", def: "A piece of land surrounded by water on three sides.", sentence: "Florida is a long, sunny peninsula in the United States." },
+      { word: "labyrinth", def: "A complicated maze of winding paths and turns.", sentence: "We laughed as we tried to escape the cornfield labyrinth." },
+      { word: "melancholy", def: "A gentle, thoughtful feeling of sadness.", sentence: "Rain tapping on the café window gave the song a melancholy mood." },
+      { word: "phenomenon", def: "An amazing or unusual event that can be observed.", sentence: "A double rainbow is a rare and beautiful phenomenon." },
+      { word: "quarantine", def: "Keeping people or animals apart to stop sickness from spreading.", sentence: "The newly rescued puppy stayed in quarantine for a few days." },
+      { word: "renaissance", def: "A time of great revival in art, learning, and discovery.", sentence: "During the Renaissance, artists painted many famous masterpieces." },
+      { word: "reservoir", def: "A large natural or man-made lake used to store water.", sentence: "After the spring snow melted, the reservoir was completely full." },
+      { word: "schedule", def: "A plan that lists times for events or tasks.", sentence: "My Tuesday schedule includes piano practice and art club." },
+      { word: "symmetry", def: "When two halves match each other like a mirror image.", sentence: "A butterfly's wings are a wonderful example of symmetry." },
+      { word: "temperature", def: "How hot or cold something is, measured in degrees.", sentence: "The morning temperature dropped quickly before the snowstorm." },
+      { word: "threshold", def: "The bottom doorway step or the starting point of something.", sentence: "The cat paused on the threshold before stepping into the sunbeam." },
+      { word: "upholstery", def: "The soft fabric and padding that covers furniture.", sentence: "The cozy armchair had soft sage-green upholstery." },
+      { word: "vengeance", def: "Getting back at someone for a past wrong.", sentence: "In the story, the dragon sought vengeance for its stolen gold." },
+      { word: "yacht", def: "A sleek, fancy boat used for racing or pleasure trips.", sentence: "We watched a white yacht glide smoothly across the harbor." },
+      { word: "zucchini", def: "A smooth, dark green summer squash.", sentence: "Mom baked sweet bread using freshly grated zucchini." },
+      { word: "buoyant", def: "Able to float easily in water, or cheerful in mood.", sentence: "The buoyant beach ball popped right back up to the surface." },
+      { word: "cemetery", def: "A quiet place where people are buried.", sentence: "Tall oak trees shaded the historic cemetery." },
+      { word: "dandelion", def: "A bright yellow wildflower that turns into a fluffy seed puff.", sentence: "She made a wish and blew the dandelion seeds into the breeze." },
+      { word: "fluorescent", def: "Giving off a very bright, glowing light.", sentence: "He highlighted the key spelling words with a fluorescent marker." },
+      { word: "guarantee", def: "A firm promise that something is true or will work well.", sentence: "The bakery can guarantee that every cookie is baked fresh." },
+      { word: "hierarchy", def: "A system that ranks people or things from top to bottom.", sentence: "A beehive has a clear hierarchy with the queen at the top." },
+      { word: "intriguing", def: "Very interesting, curious, or mysterious.", sentence: "The old map had an intriguing red X near the waterfall." },
+      { word: "jeopardized", def: "Put someone or something in danger of being lost or harmed.", sentence: "Forgetting his helmet jeopardized his chance to ride in the race." },
+      { word: "maneuver", def: "A skillful, planned movement to get around an obstacle.", sentence: "With a clever maneuver, she guided the kite past the tree." },
+      { word: "nuisance", def: "Something or someone that is annoying or bothersome.", sentence: "The buzzing mosquito was a nuisance during our picnic." },
+      { word: "parallel", def: "Lines that stay the same distance apart and never cross.", sentence: "Train tracks run in two long parallel lines." }
+    ];
+
+    /* =====================================================
+       2. STATE & LOCAL STORAGE
+       ===================================================== */
+    const STORAGE_CUSTOM = 'purrfect_spell_custom_v1';
+    const STORAGE_REVIEW = 'purrfect_spell_review_v1';
+    const STORAGE_BEST = 'purrfect_spell_best_streak_v1';
+
+    let state = {
+      deckType: 'builtin', // 'builtin' | 'custom' | 'review'
+      mode: 'practice',    // 'practice' | 'sim'
+      words: [],
+      currentIndex: 0,
+      streak: 0,
+      bestStreak: parseInt(localStorage.getItem(STORAGE_BEST) || '0', 10),
+      simResults: [],      // { wordObj, attempt, correct }
+      isListening: false,
+      recognition: null,
+      customWords: loadStoredWords(STORAGE_CUSTOM),
+      reviewWords: loadStoredWords(STORAGE_REVIEW),
+    };
+
+    function loadStoredWords(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveStoredWords(key, list) {
+      try {
+        localStorage.setItem(key, JSON.stringify(list));
+      } catch {}
+    }
+
+    /* =====================================================
+       3. DOM ELEMENTS
+       ===================================================== */
+    const el = {
+      catMascot: document.getElementById('cat-mascot'),
+      catStatus: document.getElementById('cat-status'),
+      catHearts: document.getElementById('cat-hearts'),
+      faceIdle: document.getElementById('cat-face-idle'),
+      faceHappy: document.getElementById('cat-face-happy'),
+      faceCurious: document.getElementById('cat-face-curious'),
+      faceListen: document.getElementById('cat-face-listen'),
+
+      countBuiltin: document.getElementById('count-builtin'),
+      countCustom: document.getElementById('count-custom'),
+      countReview: document.getElementById('count-review'),
+      streakCount: document.getElementById('streak-count'),
+      bestStreak: document.getElementById('best-streak'),
+      progressLabel: document.getElementById('progress-label'),
+      progressBar: document.getElementById('progress-bar'),
+
+      btnHearWord: document.getElementById('btn-hear-word'),
+      btnHearSlow: document.getElementById('btn-hear-slow'),
+      btnHearDef: document.getElementById('btn-hear-def'),
+      btnHearSentence: document.getElementById('btn-hear-sentence'),
+      clueBox: document.getElementById('clue-box'),
+      clueLabel: document.getElementById('clue-label'),
+      clueText: document.getElementById('clue-text'),
+
+      inputArea: document.getElementById('input-area'),
+      btnMic: document.getElementById('btn-mic'),
+      micLabel: document.getElementById('mic-label'),
+      micHelper: document.getElementById('mic-helper'),
+      spellForm: document.getElementById('spell-form'),
+      spellInput: document.getElementById('spell-input'),
+      btnSubmit: document.getElementById('btn-submit'),
+      btnSkip: document.getElementById('btn-skip'),
+
+      feedbackArea: document.getElementById('feedback-area'),
+      feedbackTitle: document.getElementById('feedback-title'),
+      feedbackSubtitle: document.getElementById('feedback-subtitle'),
+      diffContainer: document.getElementById('diff-container'),
+      diffAttempt: document.getElementById('diff-attempt'),
+      diffCorrect: document.getElementById('diff-correct'),
+      btnTryAgain: document.getElementById('btn-try-again'),
+      btnAddReview: document.getElementById('btn-add-review'),
+      btnNextWord: document.getElementById('btn-next-word'),
+
+      reportCard: document.getElementById('report-card'),
+      reportScoreText: document.getElementById('report-score-text'),
+      reportList: document.getElementById('report-list'),
+      btnReviewMissed: document.getElementById('btn-review-missed'),
+      btnNewSim: document.getElementById('btn-new-sim'),
+
+      modePractice: document.getElementById('mode-practice'),
+      modeSim: document.getElementById('mode-sim'),
+
+      ambientToggle: document.getElementById('ambient-toggle'),
+      ambientIcon: document.getElementById('ambient-icon'),
+      ambientLabel: document.getElementById('ambient-label'),
+
+      listModal: document.getElementById('list-modal'),
+      openListModal: document.getElementById('open-list-modal'),
+      closeListModal: document.getElementById('close-list-modal'),
+      customWordsInput: document.getElementById('custom-words-input'),
+      btnClearCustom: document.getElementById('btn-clear-custom'),
+      btnSaveCustom: document.getElementById('btn-save-custom'),
+      modalToast: document.getElementById('modal-toast'),
+    };
+
+    /* =====================================================
+       4. WEB AUDIO API — OPTIONAL SOFT LO-FI RAIN AMBIENCE
+       ===================================================== */
+    let audioCtx = null;
+    let rainNode = null;
+    let rainGain = null;
+    let isRainPlaying = false;
+
+    function toggleAmbientRain() {
+      if (!isRainPlaying) {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          // Generate warm pink-ish filtered noise for cozy rain
+          const bufferSize = 2 * audioCtx.sampleRate;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + (0.025 * white)) / 1.025;
+            lastOut = output[i];
+            output[i] *= 2.8;
+          }
+
+          rainNode = audioCtx.createBufferSource();
+          rainNode.buffer = noiseBuffer;
+          rainNode.loop = true;
+
+          const lowpass = audioCtx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.value = 680;
+
+          rainGain = audioCtx.createGain();
+          rainGain.gain.value = 0.0;
+
+          rainNode.connect(lowpass);
+          lowpass.connect(rainGain);
+          rainGain.connect(audioCtx.destination);
+          rainNode.start();
+
+          rainGain.gain.linearRampToValueAtTime(0.14, audioCtx.currentTime + 0.8);
+          isRainPlaying = true;
+          el.ambientLabel.textContent = 'Rain: On';
+          el.ambientToggle.classList.add('bg-sage/30', 'border-sage');
+        } catch {
+          el.ambientLabel.textContent = 'No Audio';
+        }
+      } else {
+        if (rainGain && audioCtx) {
+          rainGain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 0.4);
+          setTimeout(() => {
+            if (rainNode) {
+              try { rainNode.stop(); } catch {}
+              rainNode = null;
+            }
+          }, 420);
+        }
+        isRainPlaying = false;
+        el.ambientLabel.textContent = 'Rain: Off';
+        el.ambientToggle.classList.remove('bg-sage/30', 'border-sage');
+      }
+    }
+
+    el.ambientToggle.addEventListener('click', toggleAmbientRain);
+
+    /* =====================================================
+       5. TEXT-TO-SPEECH (window.speechSynthesis)
+       ===================================================== */
+    function speak(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) {
+        setCatStatus('Speech synthesis is not supported in this browser.', 'curious');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getCurrentWordObj() {
+      return state.words[state.currentIndex] || null;
+    }
+
+    el.btnHearWord.addEventListener('click', () => {
+      const w = getCurrentWordObj();
+      if (!w) return;
+      speak(w.word, 0.92);
+      setCatStatus('Listening carefully... spell it out! 🐾', 'idle');
+    });
+
+    el.btnHearSlow.addEventListener('click', () => {
+      const w = getCurrentWordObj();
+      if (!w) return;
+      speak(w.word, 0.68);
+      setCatStatus('Here it is nice and slowly... 🐢', 'idle');
+    });
+
+    el.btnHearDef.addEventListener('click', () => {
+      const w = getCurrentWordObj();
+      if (!w) return;
+      const text = w.def || 'No definition saved for this custom word.';
+      el.clueLabel.textContent = 'Definition';
+      el.clueText.textContent = text;
+      el.clueBox.classList.remove('hidden');
+      speak(text, 0.92);
+    });
+
+    el.btnHearSentence.addEventListener('click', () => {
+      const w = getCurrentWordObj();
+      if (!w) return;
+      const text = w.sentence || 'No example sentence saved for this custom word.';
+      // Hide the exact word in the displayed clue box so we don't give away the spelling!
+      const masked = w.sentence
+        ? w.sentence.replace(new RegExp(w.word, 'gi'), '_______')
+        : text;
+      el.clueLabel.textContent = 'Example Sentence';
+      el.clueText.textContent = masked;
+      el.clueBox.classList.remove('hidden');
+      speak(text, 0.92);
+    });
+
+    /* =====================================================
+       6. SPEECH-TO-TEXT WITH PHONETIC LETTER NORMALIZATION
+       ===================================================== */
+    const PHONETIC_MAP = {
+      'ay': 'a', 'eh': 'a', 'hey': 'a',
+      'bee': 'b', 'be': 'b',
+      'see': 'c', 'sea': 'c',
+      'dee': 'd',
+      'ee': 'e',
+      'ef': 'f', 'eff': 'f',
+      'gee': 'g', 'je': 'g',
+      'aitch': 'h', 'ach': 'h',
+      'eye': 'i', 'aye': 'i',
+      'jay': 'j',
+      'kay': 'k', 'okay': 'k',
+      'el': 'l', 'ell': 'l',
+      'em': 'm',
+      'en': 'n',
+      'oh': 'o', 'owe': 'o',
+      'pee': 'p', 'pea': 'p',
+      'queue': 'q', 'cue': 'q',
+      'are': 'r', 'arr': 'r',
+      'es': 's', 'ess': 's',
+      'tee': 't', 'tea': 't',
+      'you': 'u', 'ewe': 'u',
+      'vee': 'v',
+      'doubleyou': 'w', 'doubleu': 'w', 'w': 'w',
+      'ex': 'x',
+      'why': 'y',
+      'zee': 'z', 'zed': 'z',
+    };
+
+    const FILLERS = new Set(['um', 'uh', 'like', 'letter', 'is', 'and', 'then', 'the', 'hyphen', 'dash', 'space']);
+
+    function normalizeSpokenSpelling(transcript) {
+      let cleaned = transcript
+        .toLowerCase()
+        .replace(/[^a-z\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!cleaned) return '';
+
+      // Handle "double x" -> "x x"
+      cleaned = cleaned.replace(/\bdouble\s+([a-z]+)\b/g, '$1 $1');
+
+      const tokens = cleaned.split(' ').filter(t => t && !FILLERS.has(t));
+
+      // If user said "double u" separated by space
+      const merged = [];
+      for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i] === 'double' && tokens[i + 1]) {
+          merged.push(tokens[i + 1], tokens[i + 1]);
+          i++;
+        } else {
+          merged.push(tokens[i]);
+        }
+      }
+
+      // Map phonetic words to single letters
+      const result = merged.map(tok => {
+        if (tok.length === 1) return tok;
+        if (PHONETIC_MAP[tok]) return PHONETIC_MAP[tok];
+        // If it sounds like the actual word itself (rare fallback), keep letters
+        return tok;
+      });
+
+      return result.join('');
+    }
+
+    function initSpeechRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        el.btnMic.disabled = true;
+        el.micLabel.textContent = 'Voice Not Supported Here';
+        el.micHelper.textContent = 'Use the typing box below, or try Google Chrome / Microsoft Edge for voice spelling.';
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = () => {
+        state.isListening = true;
+        el.btnMic.classList.add('mic-listening', 'bg-terracotta');
+        el.btnMic.classList.remove('bg-sage');
+        el.micLabel.textContent = 'Listening... (Tap to Stop)';
+        setCatStatus('I’m all ears! Say each letter clearly 🎧', 'listen');
+      };
+
+      rec.onresult = (event) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript + ' ';
+        }
+        el.spellInput.value = normalizeSpokenSpelling(transcript);
+      };
+
+      rec.onerror = () => {
+        stopListeningUI();
+        setCatStatus('Didn’t catch that — try again or type it below!', 'curious');
+      };
+
+      rec.onend = () => {
+        stopListeningUI();
+        if (el.spellInput.value.trim()) {
+          setCatStatus('Check the letters below, then tap Check! ✨', 'idle');
+        }
+      };
+
+      state.recognition = rec;
+    }
+
+    function stopListeningUI() {
+      state.isListening = false;
+      el.btnMic.classList.remove('mic-listening', 'bg-terracotta');
+      el.btnMic.classList.add('bg-sage');
+      el.micLabel.textContent = 'Speak Your Spelling';
+    }
+
+    el.btnMic.addEventListener('click', () => {
+      if (!state.recognition) return;
+      if (state.isListening) {
+        state.recognition.stop();
+      } else {
+        el.spellInput.value = '';
+        try {
+          state.recognition.start();
+        } catch {
+          stopListeningUI();
+        }
+      }
+    });
+
+    /* =====================================================
+       7. DECKS, SHUFFLING & MODE LOGIC
+       ===================================================== */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateCounts() {
+      el.countBuiltin.textContent = BUILTIN_WORDS.length;
+      el.countCustom.textContent = state.customWords.length;
+      el.countReview.textContent = state.reviewWords.length;
+      el.streakCount.textContent = state.streak;
+      el.bestStreak.textContent = state.bestStreak;
+    }
+
+    function loadDeck(deckType) {
+      let source = BUILTIN_WORDS;
+      if (deckType === 'custom') {
+        if (state.customWords.length === 0) {
+          openModal();
+          showModalToast('Add at least one custom word first! 🐾');
+          return;
+        }
+        source = state.customWords;
+      } else if (deckType === 'review') {
+        if (state.reviewWords.length === 0) {
+          setCatStatus('Your Review Pile is empty — nice job! ☕', 'happy');
+          return;
+        }
+        source = state.reviewWords;
+      }
+
+      state.deckType = deckType;
+      state.words = shuffle(source);
+      if (state.mode === 'sim') {
+        state.words = state.words.slice(0, Math.min(10, state.words.length));
+      }
+      state.currentIndex = 0;
+      state.simResults = [];
+
+      // Update active deck pill styling
+      document.querySelectorAll('.deck-btn').forEach(btn => {
+        if (btn.dataset.deck === deckType) {
+          btn.classList.remove('bg-latte/70', 'text-espresso', 'hover:bg-latte');
+          btn.classList.add('bg-espresso', 'text-cream');
+        } else {
+          btn.classList.add('bg-latte/70', 'text-espresso', 'hover:bg-latte');
+          btn.classList.remove('bg-espresso', 'text-cream');
+        }
+      });
+
+      el.reportCard.classList.add('hidden');
+      el.inputArea.classList.remove('hidden');
+      resetWordUI();
+      updateProgress();
+      updateCounts();
+    }
+
+    function updateProgress() {
+      const total = state.words.length || 1;
+      const current = Math.min(state.currentIndex + 1, total);
+      el.progressLabel.textContent = `Word ${current} of ${total}`;
+      const pct = (current / total) * 100;
+      el.progressBar.style.width = `${pct}%`;
+    }
+
+    function resetWordUI() {
+      el.spellInput.value = '';
+      el.clueBox.classList.add('hidden');
+      el.feedbackArea.classList.add('hidden');
+      el.inputArea.classList.remove('hidden');
+      el.btnTryAgain.classList.add('hidden');
+      el.btnAddReview.classList.add('hidden');
+      el.diffContainer.classList.add('hidden');
+      setCatStatus('Tap Hear Word when you’re ready! ☕', 'idle');
+    }
+
+    document.querySelectorAll('.deck-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadDeck(btn.dataset.deck));
+    });
+
+    el.modePractice.addEventListener('click', () => {
+      state.mode = 'practice';
+      el.modePractice.classList.add('bg-white', 'text-espresso', 'shadow-sm');
+      el.modePractice.classList.remove('text-espressoSoft');
+      el.modeSim.classList.remove('bg-white', 'text-espresso', 'shadow-sm');
+      el.modeSim.classList.add('text-espressoSoft');
+      loadDeck(state.deckType);
+    });
+
+    el.modeSim.addEventListener('click', () => {
+      state.mode = 'sim';
+      el.modeSim.classList.add('bg-white', 'text-espresso', 'shadow-sm');
+      el.modeSim.classList.remove('text-espressoSoft');
+      el.modePractice.classList.remove('bg-white', 'text-espresso', 'shadow-sm');
+      el.modePractice.classList.add('text-espressoSoft');
+      loadDeck(state.deckType);
+    });
+
+    /* =====================================================
+       8. CAT REACTIONS & CONFETTI
+       ===================================================== */
+    function setCatStatus(msg, mood = 'idle') {
+      el.catStatus.textContent = msg;
+      el.faceIdle.classList.add('hidden');
+      el.faceHappy.classList.add('hidden');
+      el.faceCurious.classList.add('hidden');
+      el.faceListen.classList.add('hidden');
+
+      el.catMascot.classList.remove('cat-idle', 'cat-happy', 'cat-curious');
+
+      if (mood === 'happy') {
+        el.faceHappy.classList.remove('hidden');
+        el.catMascot.classList.add('cat-happy');
+        spawnHearts();
+      } else if (mood === 'curious') {
+        el.faceCurious.classList.remove('hidden');
+        el.catMascot.classList.add('cat-curious');
+      } else if (mood === 'listen') {
+        el.faceListen.classList.remove('hidden');
+        el.catMascot.classList.add('cat-idle');
+      } else {
+        el.faceIdle.classList.remove('hidden');
+        el.catMascot.classList.add('cat-idle');
+      }
+    }
+
+    function spawnHearts() {
+      const icons = ['💛', '✨', '🐾', '🤎'];
+      for (let i = 0; i < 4; i++) {
+        const span = document.createElement('span');
+        span.className = 'heart-pop text-lg';
+        span.textContent = icons[Math.floor(Math.random() * icons.length)];
+        span.style.left = `${20 + Math.random() * 60}%`;
+        span.style.top = `${15 + Math.random() * 35}%`;
+        span.style.animationDelay = `${i * 0.12}s`;
+        el.catHearts.appendChild(span);
+        setTimeout(() => span.remove(), 1400);
+      }
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#D98A6C', '#9AB09A', '#EEDCC6', '#F4C98E', '#8C6E58'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        piece.style.animationDelay = `${Math.random() * 0.3}s`;
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+      }
+    }
+
+    /* =====================================================
+       9. CHECKING SPELLING & LETTER DIFF
+       ===================================================== */
+    function renderDiff(attempt, correct) {
+      el.diffAttempt.innerHTML = '';
+      el.diffCorrect.textContent = correct;
+
+      const maxLen = Math.max(attempt.length, correct.length);
+      for (let i = 0; i < maxLen; i++) {
+        const aChar = attempt[i] || '';
+        const cChar = correct[i] || '';
+        const span = document.createElement('span');
+        span.textContent = aChar || '•';
+        if (aChar.toLowerCase() === cChar.toLowerCase()) {
+          span.className = 'text-sageDark';
+        } else {
+          span.className = 'text-terracottaDark bg-terracotta/15 rounded px-0.5';
+        }
+        el.diffAttempt.appendChild(span);
+      }
+    }
+
+    function checkSpelling(e) {
+      e.preventDefault();
+      if (state.isListening && state.recognition) {
+        state.recognition.stop();
+      }
+      const w = getCurrentWordObj();
+      if (!w) return;
+
+      const rawAttempt = el.spellInput.value.trim().toLowerCase().replace(/\s+/g, '');
+      if (!rawAttempt) {
+        setCatStatus('Type or spell the word out loud first! 🐾', 'curious');
+        return;
+      }
+
+      const target = w.word.toLowerCase().trim();
+      const isCorrect = rawAttempt === target;
+
+      if (isCorrect) {
+        state.streak++;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+          localStorage.setItem(STORAGE_BEST, String(state.bestStreak));
+        }
+        updateCounts();
+        setCatStatus('Purrfect! You nailed it! ✨', 'happy');
+        launchConfetti();
+      } else {
+        state.streak = 0;
+        updateCounts();
+        setCatStatus('So close! Every practice helps you grow 💛', 'curious');
+      }
+
+      if (state.mode === 'sim') {
+        state.simResults.push({ wordObj: w, attempt: rawAttempt, correct: isCorrect });
+        if (state.currentIndex + 1 >= state.words.length) {
+          showReportCard();
+        } else {
+          state.currentIndex++;
+          updateProgress();
+          resetWordUI();
+        }
+        return;
+      }
+
+      // Practice Mode Immediate Feedback
+      el.inputArea.classList.add('hidden');
+      el.feedbackArea.classList.remove('hidden');
+
+      if (isCorrect) {
+        el.feedbackArea.className = 'mt-6 p-5 rounded-3xl border border-sage/60 bg-sage/15 text-center transition-all';
+        el.feedbackTitle.textContent = '🎉 Purrfect Spelling!';
+        el.feedbackTitle.className = 'font-display text-xl sm:text-2xl font-bold mb-1 text-sageDark';
+        el.feedbackSubtitle.textContent = `"${w.word}" — great job!`;
+        el.diffContainer.classList.add('hidden');
+        el.btnTryAgain.classList.add('hidden');
+        el.btnAddReview.classList.add('hidden');
+      } else {
+        el.feedbackArea.className = 'mt-6 p-5 rounded-3xl border border-terracotta/50 bg-terracotta/10 text-center transition-all';
+        el.feedbackTitle.textContent = 'Almost there!';
+        el.feedbackTitle.className = 'font-display text-xl sm:text-2xl font-bold mb-1 text-terracottaDark';
+        el.feedbackSubtitle.textContent = 'Compare your letters with the right spelling below:';
+        renderDiff(rawAttempt, w.word);
+        el.diffContainer.classList.remove('hidden');
+        el.diffContainer.classList.add('flex');
+        el.btnTryAgain.classList.remove('hidden');
+
+        const alreadySaved = state.reviewWords.some(r => r.word.toLowerCase() === target);
+        el.btnAddReview.classList.toggle('hidden', alreadySaved);
+        el.btnAddReview.textContent = '+ Add to Review Pile';
+        el.btnAddReview.disabled = false;
+      }
+    }
+
+    function showReportCard() {
+      el.inputArea.classList.add('hidden');
+      el.feedbackArea.classList.add('hidden');
+      el.clueBox.classList.add('hidden');
+      el.reportCard.classList.remove('hidden');
+
+      const correctCount = state.simResults.filter(r => r.correct).length;
+      const total = state.simResults.length;
+      el.reportScoreText.textContent = `You spelled ${correctCount} out of ${total} words correctly!`;
+
+      el.reportList.innerHTML = '';
+      const missed = [];
+      state.simResults.forEach(item => {
+        if (!item.correct) missed.push(item.wordObj);
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-4 py-2.5 rounded-2xl border ${item.correct ? 'bg-sage/10 border-sage/40' : 'bg-terracotta/10 border-terracotta/40'}`;
+        row.innerHTML = `
+          <div>
+            <span class="font-display font-bold text-espresso">${item.wordObj.word}</span>
+            ${!item.correct ? `<span class="text-xs text-terracottaDark ml-2">(you: ${item.attempt})</span>` : ''}
+          </div>
+          <span class="text-sm font-bold">${item.correct ? '✅' : '🧡'}</span>
+        `;
+        el.reportList.appendChild(row);
+      });
+
+      if (missed.length > 0) {
+        el.btnReviewMissed.classList.remove('hidden');
+        el.btnReviewMissed.onclick = () => {
+          missed.forEach(m => {
+            if (!state.reviewWords.some(r => r.word.toLowerCase() === m.word.toLowerCase())) {
+              state.reviewWords.push(m);
+            }
+          });
+          saveStoredWords(STORAGE_REVIEW, state.reviewWords);
+          updateCounts();
+          el.btnReviewMissed.classList.add('hidden');
+          setCatStatus('Missed words added to your Review Pile! 🐾', 'happy');
+        };
+      } else {
+        el.btnReviewMissed.classList.add('hidden');
+        launchConfetti();
+      }
+    }
+
+    el.spellForm.addEventListener('submit', checkSpelling);
+
+    el.btnTryAgain.addEventListener('click', () => {
+      resetWordUI();
+      el.spellInput.focus();
+    });
+
+    el.btnAddReview.addEventListener('click', () => {
+      const w = getCurrentWordObj();
+      if (!w) return;
+      if (!state.reviewWords.some(r => r.word.toLowerCase() === w.word.toLowerCase())) {
+        state.reviewWords.push(w);
+        saveStoredWords(STORAGE_REVIEW, state.reviewWords);
+        updateCounts();
+      }
+      el.btnAddReview.textContent = '✓ Saved!';
+      el.btnAddReview.disabled = true;
+    });
+
+    function goNextWord() {
+      if (state.currentIndex + 1 >= state.words.length) {
+        state.words = shuffle(state.words);
+        state.currentIndex = 0;
+      } else {
+        state.currentIndex++;
+      }
+      updateProgress();
+      resetWordUI();
+    }
+
+    el.btnNextWord.addEventListener('click', goNextWord);
+    el.btnSkip.addEventListener('click', () => {
+      state.streak = 0;
+      updateCounts();
+      goNextWord();
+    });
+    el.btnNewSim.addEventListener('click', () => loadDeck(state.deckType));
+
+    /* =====================================================
+       10. CUSTOM WORD LIST MODAL
+       ===================================================== */
+    function openModal() {
+      el.customWordsInput.value = state.customWords.map(w => w.word).join('\n');
+      el.modalToast.classList.add('hidden');
+      el.listModal.classList.remove('hidden');
+      el.listModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      el.listModal.classList.add('hidden');
+      el.listModal.classList.remove('flex');
+    }
+
+    function showModalToast(msg) {
+      el.modalToast.textContent = msg;
+      el.modalToast.classList.remove('hidden');
+    }
+
+    el.openListModal.addEventListener('click', openModal);
+    el.closeListModal.addEventListener('click', closeModal);
+    el.listModal.addEventListener('click', (e) => {
+      if (e.target === el.listModal) closeModal();
+    });
+
+    el.btnSaveCustom.addEventListener('click', () => {
+      const raw = el.customWordsInput.value;
+      const parsed = raw
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 0 && /^[a-zA-Z\s'-]+$/.test(s));
+
+      // Deduplicate case-insensitively
+      const unique = [];
+      const seen = new Set();
+      parsed.forEach(word => {
+        const lower = word.toLowerCase();
+        if (!seen.has(lower)) {
+          seen.add(lower);
+          unique.push({
+            word,
+            def: 'Custom spelling word from your list.',
+            sentence: `Please spell the word ${word}.`
+          });
+        }
+      });
+
+      state.customWords = unique;
+      saveStoredWords(STORAGE_CUSTOM, state.customWords);
+      updateCounts();
+
+      if (unique.length === 0) {
+        showModalToast('No valid words found — try one word per line.');
+        return;
+      }
+
+      closeModal();
+      loadDeck('custom');
+      setCatStatus(`Loaded ${unique.length} custom word${unique.length === 1 ? '' : 's'}! 🐾`, 'happy');
+    });
+
+    el.btnClearCustom.addEventListener('click', () => {
+      state.customWords = [];
+      saveStoredWords(STORAGE_CUSTOM, []);
+      el.customWordsInput.value = '';
+      updateCounts();
+      showModalToast('Custom list cleared.');
+      if (state.deckType === 'custom') {
+        loadDeck('builtin');
+      }
+    });
+
+    /* =====================================================
+       11. BOOT APP
+       ===================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initSpeechRecognition();
+      updateCounts();
+      loadDeck('builtin');
+    });
+  </script>
+</body>
+</html>
